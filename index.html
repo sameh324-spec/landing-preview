@@ -30,6 +30,17 @@ p{margin:0}
 .small{font-size:.85rem}
 .tiny{font-size:.76rem}
 
+/* demo-value marker: policy numbers that still need verifying, draft mode only */
+.demo{
+  display:inline-block; margin-inline-start:6px; padding:0 6px; border-radius:999px;
+  border:1px solid #b45309; color:#fcd34d; font-size:.62rem; font-weight:700;
+  vertical-align:middle; line-height:1.5;
+}
+.notice{
+  background:#1c1917; border-bottom:1px solid #b45309; color:#fcd34d;
+  font-size:.72rem; padding:8px 16px; text-align:center; line-height:1.6;
+}
+
 /* draft-only marker, never rendered in live mode */
 .ribbon{
   background:#1e293b; border-bottom:1px solid var(--line); color:var(--muted);
@@ -200,7 +211,8 @@ footer{padding:20px 0 8px; text-align:center; color:var(--muted); font-size:.75r
 </style>
 </head>
 <body>
-<div class="ribbon">معاينة • نموذج الاستعراض البصري والثقة</div>
+<div class="ribbon">معاينة • نموذج الاستعراض البصري والثقة • قيم ديمو</div>
+<div class="notice">القيم المعلّمة «ديمو» (الشحن، مدة التوصيل، المعاينة، مدة الاستبدال) لازم تتأكد من المتجر قبل النشر — دي مش سياسات مؤكدة.</div>
 
 <!-- ============ 1. HERO ============ -->
 <header class="wrap hero">
@@ -221,20 +233,7 @@ footer{padding:20px 0 8px; text-align:center; color:var(--muted); font-size:.75r
 
 <!-- ============ 2. TRUST BAR ============ -->
 <section class="trust">
-  <div class="wrap trust__grid">
-    <div class="trust__item">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h13v13H1z"/><path d="M14 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="17.5" cy="18.5" r="2"/></svg>
-      <b>شحن لكل المحافظات</b><div>التوصيل 3 لـ 5 أيام</div>
-    </div>
-    <div class="trust__item">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
-      <b>معاينة قبل الدفع</b><div>بتشوف الطلب الأول</div>
-    </div>
-    <div class="trust__item">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
-      <b>استبدال 14 يوم</b><div>استبدال واسترجاع</div>
-    </div>
-  </div>
+  <div class="wrap trust__grid" style="grid-template-columns:repeat(3,1fr)"><div class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h13v13H1z"/><path d="M14 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="17.5" cy="18.5" r="2"/></svg><b>شحن كل المحافظات</b><div>التوصيل من 3 لـ 5 أيام<span class="demo">ديمو</span></div></div><div class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b>معاينة قبل الدفع</b><div>لسه مش متأكد إنها متاحة<span class="demo">ديمو</span></div></div><div class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><b>استبدال واسترجاع</b><div>خلال 14 يوم<span class="demo">ديمو</span></div></div></div>
 </section>
 
 <!-- ============ 3. WHY THE PRODUCT ============ -->
@@ -280,9 +279,9 @@ footer{padding:20px 0 8px; text-align:center; color:var(--muted); font-size:.75r
 <section class="wrap faq">
   <h2>أسئلة بتتكرر</h2>
   
-  <details open><summary>متى يوصل الطلب؟</summary><p>التوصيل من 3 لـ 5 أيام عمل لكل المحافظات، والشحن 80 جنيه بيتضاف عند تأكيد الطلب.</p></details>
-  <details><summary>هل أقدر أعاين قبل الدفع؟</summary><p>الطلب بالدفع عند الاستلام — بتدفع للمندوب وقت التسليم، مش مقدمًا.</p></details>
-  <details><summary>سياسة الاستبدال والاسترجاع؟</summary><p>استبدال واسترجاع خلال 14 يوم من الاستلام.</p></details>
+  <details><summary>متى يوصل الطلب؟</summary><p>التوصيل من 3 لـ 5 أيام كل المحافظات، والشحن 80 جنيه بيتضاف عند تأكيد الطلب.<span class="demo">ديمو</span></p></details>
+  <details><summary>هل أقدر أعاين قبل الدفع؟</summary><p>الطلب بالدفع عند الاستلام — بتدفع للمندوب وقت التسليم، مش مقدمًا. (المعاينة قبل الدفع مش مكتوبة في سياسة المتجر — تتأكد)<span class="demo">ديمو</span></p></details>
+  <details><summary>سياسة الاسترجاع والاستبدال؟</summary><p>استبدال واسترجاع خلال 14 يوم من الاستلام.<span class="demo">ديمو</span></p></details>
   <details><summary>إزاي أختار المقاس؟</summary><p>البلانكيت فري سايز، مقاس واحد، فمش محتاج تختار مقاس.</p></details>
 </section>
 
@@ -290,10 +289,10 @@ footer{padding:20px 0 8px; text-align:center; color:var(--muted); font-size:.75r
 <section class="offer" id="order">
   <div class="wrap">
     <h2>اطلبه دلوقتي</h2>
-    <div class="sum"><div class="sum__row"><span>سعر المنتج</span><b>599 ج.م</b></div><div class="sum__row"><span>الشحن</span><b>80 ج.م</b></div><div class="sum__row sum__total"><span>الإجمالي</span><b>679 ج.م</b></div></div>
+    <div class="sum"><div class="sum__row"><span>سعر المنتج</span><b>599 ج.م</b></div><div class="sum__row"><span>الشحن (كل المحافظات)</span><b>80 ج.م<span class="demo">ديمو</span></b></div><div class="sum__row sum__total"><span>الإجمالي</span><b>679 ج.م</b></div></div>
     
     <div class="slot"><b>عروض الكميات</b>قطعة / قطعتين ووفر الشحن — تتحسب من أسعارك أنت</div>
-    <div class="form__cod">الدفع عند الاستلام • بتستلم وتشوف الطلب قبل ما تدفع</div>
+    <div class="form__cod">الدفع عند الاستلام • بتدفع للمندوب وقت التسليم</div>
     <div id="order-form"></div>
     <div class="form-slot"><b>مكان فورم إيزي أوردرز</b>هنا يتحط فورم الطلب بتاع إيزي أوردرز (الاسم، الموبايل، العنوان).<span>في وضع المعاينة المساحة دي فاضية عن قصد — مفيش فورم من عندنا.</span></div>
   </div>
