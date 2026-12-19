@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>هودي بلانكيت فرو بولار — 599 ج.م</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+:root{
+  --bg:#0f172a; --bg2:#111827; --card:#16213b; --line:#243044;
+  --txt:#f8fafc; --muted:#94a3b8; --accent:#f59e0b; --accent-ink:#0f172a;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0; padding:0}
+body{
+  background:var(--bg); color:var(--txt);
+  font-family:'Cairo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size:16px; line-height:1.75;
+  padding-bottom:96px;
+}
+img{max-width:100%; display:block}
+.wrap{max-width:480px; margin:0 auto; padding:0 16px}
+section{padding:26px 0}
+h1,h2,h3{margin:0; line-height:1.35; font-weight:800}
+h1{font-size:clamp(1.5rem,7vw,1.95rem)}
+h2{font-size:1.18rem; margin-bottom:14px}
+p{margin:0}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+.tiny{font-size:.76rem}
+
+/* draft-only marker, never rendered in live mode */
+.ribbon{
+  background:#1e293b; border-bottom:1px solid var(--line); color:var(--muted);
+  font-size:.7rem; padding:7px 16px; text-align:center;
+}
+
+/* ---------- 1. HERO ---------- */
+.hero{padding-top:20px}
+.hero__img{
+  border-radius:18px; overflow:hidden; background:#0b1220;
+  border:1px solid var(--line); aspect-ratio:1/1;
+  display:grid; place-items:center;
+}
+/* object-fit:contain keeps the real product photo uncropped and undistorted */
+.hero__img img, .hero__img video{width:100%; height:100%; object-fit:contain; padding:8px}
+.hero h1{margin-top:16px}
+.hero__sub{margin-top:8px; color:var(--muted); font-size:.97rem}
+.price-row{display:flex; align-items:baseline; gap:10px; margin-top:14px; flex-wrap:wrap}
+.price-now{font-size:1.9rem; font-weight:800; letter-spacing:-.5px}
+.price-now span{font-size:1rem; font-weight:600; color:var(--muted); margin-inline-start:4px}
+.price-old{color:var(--muted); text-decoration:line-through; font-size:1rem}
+.price-note{font-size:.78rem; color:var(--muted); margin-top:2px}
+
+/* CTA — the accent colour appears here and nowhere else */
+.cta{
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  width:100%; min-height:58px; margin-top:16px; padding:14px 18px;
+  background:var(--accent); color:var(--accent-ink);
+  font-family:inherit; font-size:1.05rem; font-weight:800;
+  border:0; border-radius:14px; text-decoration:none; cursor:pointer;
+  box-shadow:0 6px 0 #b45309;
+}
+.cta:active{transform:translateY(2px); box-shadow:0 3px 0 #b45309}
+.cta__hint{text-align:center; font-size:.78rem; color:var(--muted); margin-top:10px; padding-bottom:4px}
+
+/* ---------- gallery (visual blueprint) ---------- */
+.gallery{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px}
+.gallery img{
+  width:100%; aspect-ratio:1/1; object-fit:contain;
+  background:#fff; border:1px solid var(--line); border-radius:12px; padding:4px;
+}
+
+/* ---------- 2. TRUST BAR ---------- */
+.trust{background:var(--bg2); border-block:1px solid var(--line); padding:16px 0}
+.trust__grid{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; text-align:center}
+.trust__item svg{width:25px; height:25px; margin:0 auto 5px; stroke:var(--txt)}
+.trust__item b{display:block; color:var(--txt); font-size:.78rem; font-weight:700}
+.trust__item div{font-size:.72rem; line-height:1.45; color:var(--muted)}
+
+/* ---------- 3. WHY (PAS) ---------- */
+.why__item{
+  background:var(--card); border:1px solid var(--line); border-radius:14px;
+  padding:13px 15px; margin-bottom:10px;
+}
+.why__problem{color:var(--muted); font-size:.9rem}
+.why__problem::before{content:'✕'; color:#f87171; font-weight:700; margin-inline-end:6px}
+.why__benefit{margin-top:5px; font-size:.94rem}
+.why__benefit::before{content:'✓'; color:#4ade80; font-weight:700; margin-inline-end:6px}
+
+/* ---------- problem spotlight (functional blueprint) ---------- */
+.spot{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:15px 16px; margin-bottom:12px}
+.spot h3{font-size:.95rem; margin-bottom:8px}
+.spot ul{margin:0; padding-inline-start:18px; color:var(--muted); font-size:.88rem}
+.spot li{margin-bottom:6px}
+.spot li::marker{color:#f87171}
+
+/* ---------- comparison table (functional blueprint) ---------- */
+.cmp{width:100%; border-collapse:collapse; font-size:.85rem; overflow:hidden; border-radius:12px}
+.cmp th,.cmp td{border:1px solid var(--line); padding:10px 10px; text-align:right}
+.cmp th{background:var(--bg2); font-weight:700; font-size:.82rem}
+.cmp td:first-child{color:var(--muted); background:rgba(148,163,184,.04)}
+.cmp td:nth-child(2){background:rgba(245,158,11,.07)}
+.cmp .yes::before{content:'✓ '; color:#4ade80; font-weight:700}
+.cmp .no::before{content:'✕ '; color:#f87171; font-weight:700}
+
+/* ---------- 4. SPECS ---------- */
+.specs{background:var(--bg2); border:1px solid var(--line); border-radius:14px; overflow:hidden}
+.specs__row{display:flex; gap:12px; padding:11px 16px; border-bottom:1px solid var(--line); font-size:.9rem}
+.specs__row:last-child{border-bottom:0}
+.specs__k{color:var(--muted); min-width:104px}
+.specs__v{flex:1}
+
+/* ---------- size guide / styling (visual blueprint) ---------- */
+.size{background:var(--bg2); border:1px solid var(--line); border-radius:14px; padding:6px 16px; margin-top:12px}
+.size .specs__row{padding:10px 0}
+.styling{display:grid; gap:8px; margin-top:10px}
+.styling div{
+  background:var(--card); border:1px solid var(--line);
+  border-radius:12px; padding:12px 14px; font-size:.86rem; color:var(--muted);
+}
+
+/* ---------- 5. SOCIAL PROOF ---------- */
+.slot{
+  border:1.5px dashed #475569; border-radius:14px; padding:18px 16px;
+  text-align:center; color:var(--muted); font-size:.85rem; background:rgba(148,163,184,.04);
+}
+.slot b{display:block; color:var(--txt); margin-bottom:4px; font-size:.9rem}
+.quote{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin-bottom:10px}
+.quote p{font-size:.92rem}
+
+/* ---------- 6. FAQ ---------- */
+.faq details{
+  background:var(--card); border:1px solid var(--line); border-radius:12px;
+  margin-bottom:8px; padding:0 16px;
+}
+.faq summary{
+  cursor:pointer; padding:13px 0; font-weight:700; font-size:.93rem;
+  list-style:none; display:flex; justify-content:space-between; gap:10px; align-items:center;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+'; color:var(--muted); font-weight:700; font-size:1.15rem}
+.faq details[open] summary::after{content:'−'}
+.faq details p{padding-bottom:14px; color:var(--muted); font-size:.89rem}
+
+/* ---------- 7. OFFER + FORM ---------- */
+.offer{background:var(--bg2); border-top:1px solid var(--line)}
+.sum{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:13px 16px; font-size:.92rem}
+.sum__row{display:flex; justify-content:space-between; padding:5px 0; color:var(--muted)}
+.sum__row b{color:var(--txt); font-weight:700}
+.sum__total{border-top:1px dashed var(--line); margin-top:8px; padding-top:10px; font-size:1.02rem}
+.sum__total b{font-size:1.15rem}
+
+/* bundle contents (bundle blueprint) */
+.bundle{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin-top:12px}
+.bundle h3{font-size:.92rem; margin-bottom:8px}
+.bundle ul{margin:0; padding-inline-start:18px; font-size:.88rem; color:var(--muted)}
+.bundle li{margin-bottom:6px}
+.bundle li::marker{color:var(--accent)}
+
+/* quantity tiers */
+.qty{display:grid; gap:8px; margin-top:14px}
+.qty__opt{
+  display:flex; justify-content:space-between; align-items:center; gap:10px;
+  background:var(--card); border:1px solid var(--line); border-radius:12px; padding:13px 14px;
+  font-size:.9rem;
+}
+.qty__opt b{color:var(--txt)}
+.qty__opt .save{display:block; font-size:.74rem; color:#4ade80; font-weight:400}
+.qty__opt--best{border-color:var(--accent)}
+
+.form-slot{
+  border:1.5px dashed #475569; border-radius:14px; padding:20px 16px; text-align:center;
+  color:var(--muted); font-size:.85rem; background:rgba(148,163,184,.04); margin-top:4px;
+}
+.form-slot b{display:block; color:var(--txt); font-size:.92rem; margin-bottom:6px}
+.form-slot span{display:block; margin-top:6px; font-size:.76rem; color:#64748b}
+/* COD + inspection note sits directly beside the submit button */
+.form__cod{
+  display:flex; align-items:center; gap:8px; justify-content:center;
+  background:rgba(245,158,11,.09); border:1px solid rgba(245,158,11,.35);
+  border-radius:12px; padding:10px 12px; font-size:.8rem; color:#fcd34d; margin:2px 0 10px;
+}
+.form__legal{font-size:.75rem; color:var(--muted); text-align:center; margin-top:10px; line-height:1.6}
+
+/* ---------- STICKY CTA ---------- */
+.sticky{
+  position:fixed; inset-inline:0; bottom:0; z-index:50;
+  background:rgba(15,23,42,.97); backdrop-filter:blur(8px);
+  border-top:1px solid var(--line);
+  padding:9px 16px calc(9px + env(safe-area-inset-bottom));
+}
+.sticky__in{max-width:480px; margin:0 auto; display:flex; align-items:center; gap:12px}
+.sticky__price{font-weight:800; font-size:1.02rem; white-space:nowrap}
+.sticky__price s{display:block; font-size:.7rem; color:var(--muted); font-weight:400}
+.sticky .cta{margin-top:0; min-height:50px; font-size:.96rem}
+
+footer{padding:20px 0 8px; text-align:center; color:var(--muted); font-size:.75rem}
+</style>
+</head>
+<body>
+<div class="ribbon">معاينة • نموذج الاستعراض البصري والثقة</div>
+
+<!-- ============ 1. HERO ============ -->
+<header class="wrap hero">
+  <div class="hero__img">
+    <img src="https://files.easy-orders.net/1796843463412989887.jpg" alt="هودي بلانكيت فرو بولار" loading="eager">
+  </div>
+  <div class="gallery"><img src="https://files.easy-orders.net/1796843472010271176.jpg" alt="هودي بلانكيت فرو بولار"><img src="https://files.easy-orders.net/1796843480851868571.jpg" alt="هودي بلانكيت فرو بولار"><img src="https://files.easy-orders.net/1796843489388280552.jpg" alt="هودي بلانكيت فرو بولار"><img src="https://files.easy-orders.net/1796843498133508841.jpg" alt="هودي بلانكيت فرو بولار"><img src="https://files.easy-orders.net/1796843506747397483.jpg" alt="هودي بلانكيت فرو بولار"></div>
+  <h1>دفا الشتا كله في بلانكيت واحد</h1>
+  <p class="hero__sub">فرو بولار على الوشين، مقاس واحد يريحك، والدفع عند الاستلام.</p>
+  <div class="price-row">
+    <div class="price-now">599<span>ج.م</span></div>
+    <div class="price-old" style="text-decoration:none;border:1px dashed #475569;border-radius:8px;padding:2px 8px;font-size:.78rem">السعر قبل الخصم — منك</div>
+  </div>
+  
+  <a class="cta" href="https://style-stylak.myeasyorders.com/products/hoodie-blanket-polar-fur">اطلب الآن - الدفع عند الاستلام</a>
+  <p class="cta__hint">الدفع عند الاستلام — بتدفع للمندوب لما يوصلك</p>
+</header>
+
+<!-- ============ 2. TRUST BAR ============ -->
+<section class="trust">
+  <div class="wrap trust__grid">
+    <div class="trust__item">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h13v13H1z"/><path d="M14 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="17.5" cy="18.5" r="2"/></svg>
+      <b>شحن لكل المحافظات</b><div>التوصيل 3 لـ 5 أيام</div>
+    </div>
+    <div class="trust__item">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+      <b>معاينة قبل الدفع</b><div>بتشوف الطلب الأول</div>
+    </div>
+    <div class="trust__item">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+      <b>استبدال 14 يوم</b><div>استبدال واسترجاع</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. WHY THE PRODUCT ============ -->
+<section class="wrap">
+  
+  <h2>ليه البلانكيت ده؟</h2>
+  
+  <div class="why__item">
+    <p class="why__problem">البيت ساقع والهودي لوحده مش مكفي</p>
+    <p class="why__benefit">فرو بولار على الوشين وخامة تقيلة وناعمة، تدفى من غير ما تلبس طبقات فوق بعض.</p>
+  </div>
+  <div class="why__item">
+    <p class="why__problem">البطانية العادية بتقع منك كل شوية</p>
+    <p class="why__benefit">دي بلانكيت بتلبسها، إيديك فاضية للموبايل والشاي.</p>
+  </div>
+  <div class="why__item">
+    <p class="why__problem">الجاكيت التقيل جوه البيت مش مريح</p>
+    <p class="why__benefit">خامة تقيلة بس ناعمة مش خانقة، تنفع في البيت وفي أيام البرد.</p>
+  </div>
+  <div class="why__item">
+    <p class="why__problem">خايف المقاس يطلع غلط وترجعه</p>
+    <p class="why__benefit">فري سايز، مقاس واحد على راحتك، فمفيش مقاس تختاره وتغلط فيه.</p>
+  </div>
+</section>
+
+<!-- ============ 4. SPECS / COMPARE ============ -->
+<section class="wrap">
+  <h2>الخامة والمواصفات</h2>
+  <div class="specs"><div class="specs__row"><div class="specs__k">الخامة</div><div class="specs__v">فرو بولار على الوشين، خامة تقيلة وناعمة</div></div><div class="specs__row"><div class="specs__k">المقاس</div><div class="specs__v">فري سايز — مقاس واحد</div></div><div class="specs__row"><div class="specs__k">الجيوب</div><div class="specs__v">جيب كبير قدام</div></div><div class="specs__row"><div class="specs__k">الألوان</div><div class="specs__v">11 لون: أسود، كحلي، رمادي، زيتي، نبيتي، عنابي، سيمون، لافندر، جولد، هافان، بني</div></div><div class="specs__row"><div class="specs__k">الاستخدام</div><div class="specs__v">البيت وأيام البرد</div></div><div class="specs__row"><div class="specs__k">الوزن والأبعاد</div><div class="specs__v" style="color:#64748b">— مش متاح، اكتبه لو عندك</div></div></div>
+  
+  <h2 style="margin-top:20px">دليل المقاس</h2><div class="size"><div class="specs__row"><div class="specs__k">المقاس</div><div class="specs__v">فري سايز — مقاس واحد</div></div><div class="specs__row"><div class="specs__k">مين يناسبه</div><div class="specs__v" style="color:#64748b">— مش متاح، اكتبه لو عندك</div></div></div>
+  <h2 style="margin-top:20px">لبسه مع إيه</h2><div class="styling"><div>تحت البلانكيت: بنطلون بيت وشراب تقيل — تدفى من غير طبقات.</div><div>مع كابلز في البيت: لبسة واحدة وخلاص.</div></div>
+</section>
+
+<!-- ============ 5. SOCIAL PROOF ============ -->
+<section class="wrap">
+  <h2>الناس قالت إيه</h2><div class="slot"><b>آراء عملاء حقيقيين + صورة للاستخدام</b>ممنوع يتكتب رأي أو رقم مش حقيقي. تفضل فاضية لحد ما يبقى عندك رأي فعلي.</div>
+  <a class="cta" href="https://style-stylak.myeasyorders.com/products/hoodie-blanket-polar-fur">اطلب الآن - الدفع عند الاستلام</a>
+  <p class="cta__hint">الدفع عند الاستلام — بتدفع للمندوب لما يوصلك</p>
+</section>
+
+<!-- ============ 6. FAQ (directly before the form) ============ -->
+<section class="wrap faq">
+  <h2>أسئلة بتتكرر</h2>
+  
+  <details open><summary>متى يوصل الطلب؟</summary><p>التوصيل من 3 لـ 5 أيام عمل لكل المحافظات، والشحن 80 جنيه بيتضاف عند تأكيد الطلب.</p></details>
+  <details><summary>هل أقدر أعاين قبل الدفع؟</summary><p>الطلب بالدفع عند الاستلام — بتدفع للمندوب وقت التسليم، مش مقدمًا.</p></details>
+  <details><summary>سياسة الاستبدال والاسترجاع؟</summary><p>استبدال واسترجاع خلال 14 يوم من الاستلام.</p></details>
+  <details><summary>إزاي أختار المقاس؟</summary><p>البلانكيت فري سايز، مقاس واحد، فمش محتاج تختار مقاس.</p></details>
+</section>
+
+<!-- ============ 7. OFFER + FORM ============ -->
+<section class="offer" id="order">
+  <div class="wrap">
+    <h2>اطلبه دلوقتي</h2>
+    <div class="sum"><div class="sum__row"><span>سعر المنتج</span><b>599 ج.م</b></div><div class="sum__row"><span>الشحن</span><b>80 ج.م</b></div><div class="sum__row sum__total"><span>الإجمالي</span><b>679 ج.م</b></div></div>
+    
+    <div class="slot"><b>عروض الكميات</b>قطعة / قطعتين ووفر الشحن — تتحسب من أسعارك أنت</div>
+    <div class="form__cod">الدفع عند الاستلام • بتستلم وتشوف الطلب قبل ما تدفع</div>
+    <div id="order-form"></div>
+    <div class="form-slot"><b>مكان فورم إيزي أوردرز</b>هنا يتحط فورم الطلب بتاع إيزي أوردرز (الاسم، الموبايل، العنوان).<span>في وضع المعاينة المساحة دي فاضية عن قصد — مفيش فورم من عندنا.</span></div>
+  </div>
+</section>
+
+<footer class="wrap">ستايلك — الدفع عند الاستلام في كل المحافظات</footer>
+
+<!-- ============ STICKY CTA ============ -->
+<div class="sticky">
+  <div class="sticky__in">
+    <div class="sticky__price">599 ج.م<s></s></div>
+    <a class="cta" href="#order-form">اطلب الآن</a>
+  </div>
+</div>
+
+</body>
+</html>
